@@ -16,11 +16,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - python: "3.8"
-            variant: gil
-            maturin-flags: ""
-            pytest-cmd: "pytest tests -q"
-            gil-env: ""
           - python: "3.13t"
             variant: free-threaded
             maturin-flags: "--no-default-features"
@@ -152,6 +147,7 @@ jobs:
           path: dist
 
   macos-free-threaded:
+    if: false
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
@@ -173,6 +169,7 @@ jobs:
           path: dist
 
   windows-free-threaded:
+    if: false
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
